@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Faster Google Fonts loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <title>Raphael Karani — Contact</title>
+</head>
+<body>
+  <!-- Card wrapper — all styles applied via .card in style.css -->
+  <div class="card">
+  <!-- Name and job title -->
+  <header>
+    <h1>Raphael Karani</h1>
+    <h2>Aspiring Full-Stack Developer</h2>
+    <hr>
+  </header>
+
+  <main>
+    <!-- Email, phone, and location -->
+    <section aria-label="Contact information">
+      <p>
+        Email:
+        <a href="mailto:raphaelkarani22@gmail.com">raphaelkarani22@gmail.com</a>
+      </p>
+      <p>
+        Phone:
+        <a href="tel:+254112550333">+254 112 550 333</a>
+      </p>
+      <address>Nairobi, Kenya</address>
+    </section>
+
+    <!-- Social profile links — open in new tab safely -->
+    <nav aria-label="Social profiles">
+      <ul>
+        <li><a href="https://github.com/raphaelkarani22" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/raphael-karani-4b256b25b/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://x.com/raphaelkarani" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+      </ul>
+    </nav>
+
+    <!-- Visitor contact form (not wired to a backend yet) -->
+    <section aria-labelledby="contact-form-heading">
+      <h2 id="contact-form-heading">Contact Me</h2>
+      <form action="#" method="POST">
+        <p>
+          <label for="visitor-name">Your name</label><br>
+          <input type="text" id="visitor-name" name="visitor_name" placeholder="Raphael Karani">
+        </p>
+        <p>
+          <label for="visitor-email">Your email</label><br>
+          <input type="email" id="visitor-email" name="visitor_email" placeholder="raphaelkarani22@gmail.com">
+        </p>
+        <p>
+          <label for="visitor-message">Your message</label><br>
+          <textarea id="visitor-message" name="visitor_message" rows="5" cols="40" placeholder="Write your message here."></textarea>
+        </p>
+        <p>
+          <button type="submit">Send message</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>@2026 Raphael Karani</p>
+  </footer>
+  </div>
+</body>
+</html>

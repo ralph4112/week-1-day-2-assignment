@@ -1,0 +1,185 @@
+/* Google Font — Inter for name and body text */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+/* Theme colours — change --brand to update links, border, and button */
+:root {
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --page-bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+}
+
+/* Include padding and border in element width calculations */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Page layout — subtle grey background, card centred vertically and horizontally */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: var(--page-bg);
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Card container — max width, white background, shadow, left accent border */
+.card {
+  max-width: 400px;
+  width: 100%;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  border-left: 4px solid var(--brand);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+}
+
+/* Header — name uses Inter; subtitle is muted */
+header h1 {
+  margin: 0 0 0.25rem;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+header h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+header hr {
+  margin: 0 0 1.25rem;
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Contact info — consistent spacing between email, phone, and location */
+section[aria-label="Contact information"] p {
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0;
+}
+
+section[aria-label="Contact information"] address {
+  margin: 0.5rem 0 0;
+  padding: 0.25rem 0;
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+/* Social links — horizontal row with dividers above and below */
+nav {
+  margin: 1.25rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+nav li {
+  margin: 0;
+  padding: 0;
+}
+
+/* Links — brand colour, no underline, darker on hover */
+a {
+  color: var(--brand);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--brand-hover);
+}
+
+/* Contact form section */
+section[aria-labelledby="contact-form-heading"] {
+  margin-top: 1.25rem;
+}
+
+section[aria-labelledby="contact-form-heading"] h2 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+form p {
+  margin: 0 0 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+/* Focus state matches brand colour for accessibility */
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+  border-color: var(--brand);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--brand);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--brand-hover);
+}
+
+/* Footer — copyright line centred below the form */
+footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  text-align: center;
+}

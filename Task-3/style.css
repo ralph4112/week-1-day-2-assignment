@@ -1,0 +1,232 @@
+/* Load Inter from Google Fonts — weights 400 (body), 600 (badge/button), 700 (headings/price) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+/*
+  CSS custom properties (variables) on :root.
+  Change a color once here and it updates cards, buttons, and featured styles everywhere.
+*/
+:root {
+  --brand: #2563eb;           /* primary blue — buttons, featured border, badge */
+  --brand-hover: #1d4ed8;     /* darker blue — button background on :hover */
+  --page-bg: #f5f5f5;         /* light gray page background */
+  --card-bg: #ffffff;         /* default card background */
+  --featured-bg: #eff6ff;     /* light blue tint for the Pro (featured) card */
+  --text: #1f2937;            /* main heading and price color */
+  --text-muted: #6b7280;      /* feature list items and "/month" suffix */
+}
+
+/*
+  Universal box-sizing: border-box.
+  Padding and border are included in width/height so cards don't overflow
+  their container when we set width: 100% on mobile.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+  Page layout:
+  - flex centers the .pricing section vertically and horizontally
+  - min-height: 100vh fills the viewport height
+  - padding keeps content away from screen edges (especially on mobile)
+*/
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem; /* mobile padding — increased slightly on desktop in media query */
+  background-color: var(--page-bg);
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/*
+  Pricing container — MOBILE-FIRST (default styles = screens 768px and narrower).
+  - flex-direction: column stacks cards vertically (1 column)
+  - align-items: center keeps stacked cards centered
+  - gap adds space between stacked cards
+  - width: 100% + max-width prevents layout from stretching too wide on large phones
+*/
+.pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/*
+  Individual pricing card — base styles shared by all tiers.
+  - position: relative is required so the .badge can use position: absolute
+  - width/max-width 100% on mobile: each card spans the full content area
+  - flex column + flex-grow on ul (below) pushes the button to the card bottom
+  - transition: all 0.3s ease animates transform and box-shadow smoothly on hover
+*/
+.pricing-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%; /* mobile: card may grow to full container width, never wider */
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* resting shadow — subtle depth */
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+/*
+  Card hover interaction:
+  - scale(1.05) enlarges the card slightly (5% bigger)
+  - stronger box-shadow lifts the card visually off the page
+  Both properties animate because of transition on .pricing-card above.
+*/
+.pricing-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/*
+  Featured (Pro) card modifier — BEM-style class pricing-card--featured.
+  - light blue background and brand-colored border distinguish it from other tiers
+  - blue-tinted shadow matches the brand instead of neutral gray
+*/
+.pricing-card--featured {
+  background-color: var(--featured-bg);
+  border: 2px solid var(--brand);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.15);
+}
+
+/* Featured card keeps scale on hover; shadow intensifies with a blue glow */
+.pricing-card--featured:hover {
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+}
+
+/*
+  "Most Popular" pill badge on the featured card.
+  - absolute + top: negative value places half the badge above the card edge
+  - left: 50% + translateX(-50%) centers it horizontally on the card
+  - border-radius: 999px creates a fully rounded capsule shape
+*/
+.badge {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--brand);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap; /* keeps "Most Popular" on one line */
+}
+
+.pricing-card h2 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Large price number; nested span targets the "/month" text only */
+.price {
+  margin: 0 0 1.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+}
+
+.price span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/*
+  Feature list:
+  - flex-grow: 1 absorbs leftover vertical space inside the flex column card
+  - that pushes the button down so all three cards' buttons align when side by side
+*/
+.pricing-card ul {
+  margin: 0 0 1.5rem;
+  padding: 0 0 0 1.25rem;
+  flex-grow: 1;
+}
+
+.pricing-card li {
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+.pricing-card li:last-child {
+  margin-bottom: 0;
+}
+
+/*
+  Call-to-action button:
+  - width: 100% spans the full card width
+  - transition: all 0.3s ease smooths the background color change on hover
+*/
+.pricing-card button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--brand);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Button hover: background shifts to darker --brand-hover */
+.pricing-card button:hover {
+  background-color: var(--brand-hover);
+}
+
+/*
+  MEDIA QUERY — desktop layout (screens WIDER than 768px).
+  min-width: 769px means these rules apply at 769px and above, not at 768px.
+  At 768px or below, only the mobile-first rules above apply.
+*/
+@media (min-width: 769px) {
+  body {
+    padding: 2rem 1.5rem; /* slightly more breathing room on large screens */
+  }
+
+  /*
+    Three-column row layout:
+    - flex-direction: row places cards side by side
+    - flex-wrap: nowrap keeps all three on one row (no wrapping to a second line)
+    - align-items: stretch makes cards equal height in the row
+  */
+  .pricing {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  /*
+    Desktop card sizing:
+    - flex: 1 1 0 — each card grows/shrinks equally to share row space
+    - min-width: 0 — flexbox fix so content doesn't force overflow past max-width
+    - max-width: 350px — caps card width per assignment spec on desktop
+  */
+  .pricing-card {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 350px;
+  }
+}

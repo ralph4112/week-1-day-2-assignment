@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport meta tag: required for responsive CSS (media queries) to work correctly on phones -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- preconnect hints: browser opens a connection to Google Fonts early, so text loads faster -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <title>Pricing Plans</title>
+</head>
+<body>
+  <!--
+    Main pricing section.
+    - class="pricing" is the flex container styled in style.css
+    - aria-label helps screen readers announce this region without a visible heading
+  -->
+  <section class="pricing" aria-label="Pricing plans">
+
+    <!-- Free tier: standard card (no modifier class) -->
+    <article class="pricing-card">
+      <h2>Free Plan</h2>
+      <!-- .price holds the amount; <span> styles the "/month" suffix smaller and muted in CSS -->
+      <p class="price">KES 0<span>/month</span></p>
+      <ul>
+        <li>1 project</li>
+        <li>100MB storage</li>
+        <li>Email support</li>
+        <li>Community access</li>
+      </ul>
+      <!-- type="button" prevents accidental form submission if this page is ever embedded in a form -->
+      <button type="button">Choose Plan</button>
+    </article>
+
+    <!--
+      Pro tier (featured):
+      - pricing-card--featured adds blue border, tinted background, and stronger hover shadow
+      - .badge is positioned above the card top edge via absolute positioning in CSS
+    -->
+    <article class="pricing-card pricing-card--featured">
+      <span class="badge">Most Popular</span>
+      <h2>Pro Plan</h2>
+      <p class="price">KES 1,500<span>/month</span></p>
+      <ul>
+        <li>10 projects</li>
+        <li>5GB storage</li>
+        <li>Priority support</li>
+        <li>API access</li>
+        <li>Custom domain</li>
+      </ul>
+      <button type="button">Choose Plan</button>
+    </article>
+
+    <!-- Enterprise tier: same structure as Free, more list items -->
+    <article class="pricing-card">
+      <h2>Enterprise Plan</h2>
+      <p class="price">KES 5,000<span>/month</span></p>
+      <ul>
+        <li>Unlimited projects</li>
+        <li>50GB storage</li>
+        <li>24/7 phone support</li>
+        <li>API access</li>
+        <li>Custom domain</li>
+        <li>Dedicated manager</li>
+      </ul>
+      <button type="button">Choose Plan</button>
+    </article>
+  </section>
+</body>
+</html>

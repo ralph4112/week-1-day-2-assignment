@@ -1,0 +1,138 @@
+/* Inter font from Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+/* Theme colors — reused across cards and buttons */
+:root {
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --page-bg: #f5f5f5;
+  --card-bg: #ffffff;
+  --featured-bg: #eff6ff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+}
+
+/* Consistent box model for all elements */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Center the pricing section on the page */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  background-color: var(--page-bg);
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Flex row of cards — wraps on smaller screens */
+.pricing {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  max-width: 1100px;
+}
+
+/* Base card: white background, shadow, vertical stack */
+.pricing-card {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 320px;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Featured (Pro) card — larger scale, blue border and tint */
+.pricing-card--featured {
+  background-color: var(--featured-bg);
+  transform: scale(1.05);
+  border: 2px solid var(--brand);
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.2);
+}
+
+/* "Most Popular" pill above the featured card */
+.badge {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--brand);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.pricing-card h2 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Main price — span holds the "/month" suffix */
+.price {
+  margin: 0 0 1.25rem;
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text);
+}
+
+.price span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* Feature list — flex-grow pushes the button to the bottom */
+.pricing-card ul {
+  margin: 0 0 1.5rem;
+  padding: 0 0 0 1.25rem;
+  flex-grow: 1;
+}
+
+.pricing-card li {
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+}
+
+.pricing-card li:last-child {
+  margin-bottom: 0;
+}
+
+/* Full-width CTA button */
+.pricing-card button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--brand);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pricing-card button:hover {
+  background-color: var(--brand-hover);
+}
